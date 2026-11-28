@@ -1,11 +1,26 @@
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
-from nl_terminal.cli import TerminalApp
+from nl_terminal.cli import TerminalApp, _format_prompt
 from nl_terminal.config import Settings
 
 
 class TerminalAppTests(unittest.TestCase):
+    def test_prompt_identifies_ai_and_local_modes(self):
+        self.assertEqual(
+            _format_prompt(Path("work"), True, False),
+            "\n[AI] [work] > ",
+        )
+        self.assertEqual(
+            _format_prompt(Path("work"), False, False),
+            "\n[LOCAL] [work] > ",
+        )
+        self.assertIn(
+            "\033[96m[AI]\033[0m",
+            _format_prompt(Path("work"), ai_enabled=True, color=True),
+        )
+
     def test_prefers_gemini_when_its_api_key_is_configured(self):
         settings = Settings(
             api_key="openai-key",

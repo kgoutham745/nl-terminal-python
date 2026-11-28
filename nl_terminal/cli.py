@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -132,6 +133,16 @@ def _is_high_impact(command: str) -> bool:
     )
 
 
+def _format_prompt(cwd: Path, ai_enabled: bool, color: bool) -> str:
+    mode = "AI" if ai_enabled else "LOCAL"
+    if color:
+        color_code = "96" if ai_enabled else "93"
+        mode = f"\033[{color_code}m[{mode}]\033[0m"
+    else:
+        mode = f"[{mode}]"
+    return f"\n{mode} [{cwd}] > "
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="nl-terminal",
@@ -155,9 +166,12 @@ def main(argv: list[str] | None = None) -> int:
     if app.ai_planner is None and not args.no_ai:
         print("AI planning is off (no supported API key is set).")
     print("NL Terminal — enter a request, :pwd for the current directory, or exit.")
+    color_prompt = sys.stdout.isatty() and "NO_COLOR" not in os.environ
     while True:
         try:
-            request = input(f"\n[{app.executor.cwd}] > ")
+            request = input(
+                _format_prompt(app.executor.cwd, app.ai_planner is not None, color_prompt)
+            )
         except (EOFError, KeyboardInterrupt):
             print()
             return 0

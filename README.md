@@ -47,6 +47,9 @@ Then start the app as usual:
 python -m nl_terminal
 ```
 
+The input prompt displays a colored `[AI]` or `[LOCAL]` indicator. Color is
+disabled when output is redirected or the `NO_COLOR` environment variable is set.
+
 The application loads `.env` without replacing environment variables already
 set in PowerShell. Set `NL_TERMINAL_API_URL` there too if your service uses a
 different chat-completions URL.
