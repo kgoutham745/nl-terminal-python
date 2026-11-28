@@ -1,0 +1,2 @@
+[console_scripts]
+nl-terminal = nl_terminal.cli:main

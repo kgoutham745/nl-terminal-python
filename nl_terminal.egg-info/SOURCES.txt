@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+nl_terminal/__init__.py
+nl_terminal/__main__.py
+nl_terminal/cli.py
+nl_terminal/config.py
+nl_terminal/executor.py
+nl_terminal/planner.py
+nl_terminal.egg-info/PKG-INFO
+nl_terminal.egg-info/SOURCES.txt
+nl_terminal.egg-info/dependency_links.txt
+nl_terminal.egg-info/entry_points.txt
+nl_terminal.egg-info/requires.txt
+nl_terminal.egg-info/top_level.txt
+tests/test_config.py
+tests/test_executor.py
+tests/test_planner.py
